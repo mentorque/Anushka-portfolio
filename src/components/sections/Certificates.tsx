@@ -2,7 +2,33 @@ import { motion } from 'framer-motion';
 import { Award, ExternalLink } from 'lucide-react';
 import { GradientButton } from '@/components/ui/gradient-button';
 
-const certificates = [
+type Certificate = {
+  title: string;
+  description: string;
+  file?: string;
+  image?: string;
+  year?: string;
+};
+
+const certificates: Certificate[] = [
+  {
+    title: 'Google Data Analytics Professional Certificate',
+    description: 'Data analysis foundations and SQL, spreadsheets, and data visualization.',
+    image: 'Google Data Analytics Professional Certificate.jpeg',
+    year: '2026',
+  },
+  {
+    title: 'Python Basics',
+    description: 'Python programming fundamentals.',
+    image: 'Python Basics.jpeg',
+    year: '2022',
+  },
+  {
+    title: 'Introduction to Data Science',
+    description: 'Data science concepts and methodologies.',
+    url: 'https://www.credly.com/badges/5132288d-c115-473d-bc7d-a5c8b5119f03',
+    year: '2025',
+  },
   {
     title: 'The Complete AI Guide',
     description: 'Comprehensive AI concepts and practical applications.',
@@ -20,8 +46,12 @@ const certificates = [
   },
 ];
 
-const certificateUrl = (file: string) =>
-  `/certificates/${encodeURIComponent(file)}`;
+const getCertificateLink = (cert: Certificate) => {
+  if (cert.file) return `/certificates/${encodeURIComponent(cert.file)}`;
+  if (cert.image) return `/certificates/${encodeURIComponent(cert.image)}`;
+  if (cert.url) return cert.url;
+  return '#';
+};
 
 const Certificates = () => {
   return (
@@ -38,14 +68,14 @@ const Certificates = () => {
             <span className="text-gradient">Certificates</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto font-body">
-            Professional certifications. Open each PDF to verify details. Also: Google Data Analytics Professional Certificate (2026), Microsoft Power BI Desktop for Business Intelligence (2026), Introduction to Data Science — Cisco (2025), Python Basics — Coursera (2022).
+            Professional certifications. Open each PDF or link to verify details.
           </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
           {certificates.map((cert, index) => (
             <motion.div
-              key={cert.file}
+              key={cert.title}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
@@ -61,6 +91,11 @@ const Certificates = () => {
                     <h3 className="text-lg font-display font-semibold text-foreground leading-snug">
                       {cert.title}
                     </h3>
+                    {cert.year && (
+                      <p className="text-primary text-sm font-medium mt-1">
+                        {cert.year}
+                      </p>
+                    )}
                     <p className="text-muted-foreground text-sm font-body mt-2">
                       {cert.description}
                     </p>
@@ -69,7 +104,7 @@ const Certificates = () => {
                 <div className="mt-auto pt-4">
                   <GradientButton variant="variant" size="sm" className="w-full" asChild>
                     <a
-                      href={certificateUrl(cert.file)}
+                      href={getCertificateLink(cert)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
